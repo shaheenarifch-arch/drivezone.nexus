@@ -91,5 +91,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.41
+  },
+  {
+    "keyword": "Motorola Edge phone case with wireless charging",
+    "title": "Motorola Edge Phone Case With Wireless Charging Guide",
+    "description": "Choosing a Motorola Edge phone case with wireless charging? Compare features, fit checks and six clear case options from one retailer before you buy.",
+    "file": "motorola-edge-phone-case-with-wireless-charging.html",
+    "date": "2026-12-07",
+    "archetype": "buying_guide",
+    "archetype_confidence": 0.59,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.56
   }
 ]
