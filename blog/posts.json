@@ -119,5 +119,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 8.96
+  },
+  {
+    "keyword": "Motorola Edge phone case with non-slip grip",
+    "title": "Motorola Edge Phone Case With Non-Slip Grip Guide",
+    "description": "Learn how to judge a Motorola Edge phone case with non-slip grip: texture types, fit checks, driving scenarios, and mistakes to avoid before you buy.",
+    "file": "motorola-edge-phone-case-with-non-slip-grip.html",
+    "date": "2026-12-14",
+    "archetype": "authority_guide",
+    "archetype_confidence": 0.62,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.4
   }
 ]
