@@ -51,8 +51,7 @@ jobs:
           for p in items:
               url = ("https://chambelli.com/ae/p/" + urllib.request.quote(p["slug"]) +
                      "?utm_source=drivezone&utm_medium=uae_carousel&utm_campaign=chambelli_ae")
-              img = ("https://chambelli.com/cdn-cgi/image/width=400,quality=72,format=auto,fit=scale-down/"
-                     + p["imageUrl"])
+              img = p["imageUrl"] + ("&" if "?" in p["imageUrl"] else "?") + "width=400"  # Shopify CDN resize
               was = ""
               if p.get("compareAtPrice") and float(p["compareAtPrice"]) > float(p["price"]):
                   was = f"<s>{aed(p['compareAtPrice'])}</s> "
