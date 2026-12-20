@@ -1,0 +1,109 @@
+# Chambelli UAE carousel for drivezone.nexus/uae
+# Copies the "Auto & Car Accessories" products from chambelli.com/ae (UAE warehouse,
+# cash on delivery, AED prices) into uae/index.html once a day. Only the block between
+# the <!-- chambelli-uae:start --> and <!-- chambelli-uae:end --> markers is changed.
+# Run it by hand: Actions tab > "Chambelli UAE carousel" > Run workflow.
+# Help: https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow
+name: Chambelli UAE carousel
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/chambelli-uae.yml"
+      - "uae/index.html"
+permissions:
+  contents: write
+concurrency:
+  group: chambelli-uae
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Chambelli UAE Auto carousel
+        run: |
+          python3 - <<'PY'
+          import html, json, pathlib, re, urllib.request
+
+          FEED = "https://chambelli.com/api/catalog/ae"
+          PAGE = pathlib.Path("uae/index.html")
+          START, END = "<!-- chambelli-uae:start -->", "<!-- chambelli-uae:end -->"
+
+          req = urllib.request.Request(FEED, headers={
+              "User-Agent": "Mozilla/5.0 (compatible; DriveZoneUAEFeed/1.0; +https://drivezone.nexus/uae/)",
+              "Accept": "application/json",
+          })
+          data = json.load(urllib.request.urlopen(req, timeout=40))
+          items = [p for p in data.get("products", [])
+                   if p.get("department") == "auto" and p.get("slug") and p.get("imageUrl") and p.get("price")]
+          if len(items) < 10:
+              raise SystemExit(f"Only {len(items)} Auto products in the feed; leaving the page unchanged.")
+
+          esc = html.escape
+          def aed(v):
+              return f"AED {float(v):,.2f}"
+
+          cards = []
+          for p in items:
+              url = ("https://chambelli.com/ae/p/" + urllib.request.quote(p["slug"]) +
+                     "?utm_source=drivezone&utm_medium=uae_carousel&utm_campaign=chambelli_ae")
+              img = ("https://chambelli.com/cdn-cgi/image/width=400,quality=72,format=auto,fit=scale-down/"
+                     + p["imageUrl"])
+              was = ""
+              if p.get("compareAtPrice") and float(p["compareAtPrice"]) > float(p["price"]):
+                  was = f"<s>{aed(p['compareAtPrice'])}</s> "
+              cards.append(
+                  f'<a class="czu-card" href="{esc(url)}" target="_blank" rel="noopener">'
+                  f'<img src="{esc(img)}" alt="{esc(p["title"])}" loading="lazy" width="400" height="400">'
+                  f'<span class="czu-t">{esc(p["title"])}</span>'
+                  f'<span class="czu-p">{was}{aed(p["price"])}</span></a>')
+
+          block = f"""{START}
+          <section class="czu" id="chambelli-uae" aria-labelledby="czu-h">
+          <style>
+          .czu{{max-width:1200px;margin:0 auto;padding:56px 20px}}
+          .czu-head{{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}}
+          .czu-eye{{color:var(--blue,#1769ff);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}}
+          .czu h2{{margin:6px 0 8px}}
+          .czu-sub{{color:var(--muted,#667085);margin:0;max-width:700px}}
+          .czu-sub a,.czu-note a{{color:var(--blue,#1769ff)}}
+          .czu-nav{{display:flex;gap:8px;flex:none}}
+          .czu-btn{{width:42px;height:42px;border-radius:50%;border:1px solid var(--line,#e6eaf0);background:#fff;color:var(--ink,#111827);font-size:22px;line-height:1;cursor:pointer}}
+          .czu-btn:hover{{border-color:var(--blue,#1769ff)}}
+          .czu-track{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,220px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}}
+          .czu-card{{scroll-snap-align:start;background:#fff;border:1px solid var(--line,#e6eaf0);border-radius:var(--radius,18px);overflow:hidden;text-decoration:none;color:var(--ink,#111827);display:flex;flex-direction:column}}
+          .czu-card:hover{{border-color:var(--blue,#1769ff)}}
+          .czu-card img{{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#f5f7fb}}
+          .czu-t{{padding:10px 12px 4px;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+          .czu-p{{padding:0 12px 12px;margin-top:auto;font-weight:700}}
+          .czu-p s{{color:var(--muted,#667085);font-weight:400;margin-right:4px}}
+          .czu-note{{color:var(--muted,#667085);font-size:13px;margin:8px 0 0}}
+          @media(max-width:640px){{.czu-nav{{display:none}}.czu-track{{grid-auto-columns:62%}}}}
+          </style>
+          <div class="czu-head"><div><div class="czu-eye">Chambelli UAE</div>
+          <h2 id="czu-h">Car accessories delivered in the UAE</h2>
+          <p class="czu-sub">{len(items)} auto picks from Chambelli UAE. They ship from a UAE warehouse, prices are in AED and you pay cash on delivery. <a href="https://chambelli.com/ae/" target="_blank" rel="noopener">Visit Chambelli UAE</a></p></div>
+          <div class="czu-nav"><button type="button" class="czu-btn" data-czu="-1" aria-label="Scroll left">&#8249;</button><button type="button" class="czu-btn" data-czu="1" aria-label="Scroll right">&#8250;</button></div></div>
+          <div class="czu-track" tabindex="0" aria-label="Chambelli UAE car accessories">{''.join(cards)}</div>
+          <p class="czu-note">How it works: tap a product to open it on Chambelli UAE, then order there and pay the courier in cash. Prices and stock are confirmed on Chambelli at checkout; this list refreshes daily. Questions? <a href="https://chambelli.com/ae/" target="_blank" rel="noopener">chambelli.com/ae</a></p>
+          <script>document.querySelectorAll('#chambelli-uae .czu-btn').forEach(function(b){{b.addEventListener('click',function(){{var t=document.querySelector('#chambelli-uae .czu-track');t.scrollBy({{left:t.clientWidth*0.9*Number(b.getAttribute('data-czu')),behavior:'smooth'}});}});}});</script>
+          </section>
+          {END}"""
+
+          s = PAGE.read_text(encoding="utf-8")
+          if START not in s or END not in s:
+              raise SystemExit("Markers not found in uae/index.html; leaving the page unchanged.")
+          new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: block, s, count=1, flags=re.S)
+          if new != s:
+              PAGE.write_text(new, encoding="utf-8")
+          print("Auto products:", len(items), "| page changed:", new != s)
+          PY
+      - name: Commit if changed
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Update Chambelli UAE Auto carousel on /uae
+          file_pattern: uae/index.html
