@@ -19,7 +19,7 @@ jobs:
           import pathlib, re
           tag = '<script async src="https://chambelli.getservices.ai/widget.js" data-api="https://chambelli.getservices.ai" data-site="drivezone" data-placement="article-footer" data-title="Shop Chambelli picks"></script>\n'
           old = re.compile(r'[ \t]*<script[^>]*src="https://atlas-api-v2\.python-tester\.workers\.dev/hub/carousel\.js"[^>]*>\s*</script>\n?')
-          skip = re.compile(r"(^|/)(404|privacy|terms|disclosure|cookie|google[0-9a-f]+)[^/]*\.html$", re.I)
+          skip = re.compile(r"^uae/|(^|/)(404|privacy|terms|disclosure|cookie|google[0-9a-f]+)[^/]*\.html$", re.I)
           bottom = re.compile(r"(contact|checkout|thank|accessib|disclaim|dmca|refund|return)", re.I)
           changed = 0
           for p in pathlib.Path(".").rglob("*.html"):
