@@ -147,5 +147,13 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.56
+  },
+  {
+    "keyword": "driving safety and car maintenance guide",
+    "title": "Driving Safety Guide: Skills, Car Maintenance & Road Trips",
+    "description": "Defensive driving, tire pressure and tread, brakes and warning lights, winter and rain driving, driver-assistance limits, road trips, EV charging and the true cost of owning a car.",
+    "file": "driving-safety-vehicle-care-complete-guide.html",
+    "date": "2026-12-20",
+    "archetype": "authority_guide"
   }
 ]
