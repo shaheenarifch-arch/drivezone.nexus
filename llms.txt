@@ -14,3 +14,6 @@ This site publishes buying guides and product recommendations. Some links are af
 - [Privacy Policy](https://drivezone.nexus/privacy): How DriveZone Nexus handles information when you visit the site, click partner links or contact us.
 - [Terms of Use](https://drivezone.nexus/terms): Terms that apply to using the DriveZone Nexus website and its partner links.
 - [Shaheen Arif](https://drivezone.nexus/author/shaheen-arif/): Shaheen Arif is the founder of getservices.ai and the editor of DriveZone Nexus, publishing buying guides about automotive electronics and vehicle accessor
+
+## UAE and Saudi Arabia
+- [CarPlay and Android Auto in Saudi Arabia](https://drivezone.nexus/saudi/): adapters, screens, dash cams and fit checks
