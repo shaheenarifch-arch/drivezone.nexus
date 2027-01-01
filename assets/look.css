@@ -1,0 +1,49 @@
+/* DriveZone shared look. Loaded last on every page. Help: README.md */
+@font-face{font-family:Archivo;src:url(/assets/fonts/archivo.woff2?v=1) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--ink:#16191d;--text:#16191d;--txt:#16191d;--mut:#4c545d;--muted:#4c545d;--bg:#fff;--bg2:#eef0f2;--card:#fff;--white:#fff;--glass:#fff;--stroke:#d6dade;--line:#d6dade;--soft:#eef0f2;--navy:#16191d;--blue:#b93a0b;--cyan:#b93a0b;--violet:#b93a0b;--lime:#b93a0b;--hot:#b93a0b;--accent:#b93a0b;--accent2:#b93a0b;--accent-fg:#fff;--orange:#b93a0b;--grad:linear-gradient(#16191d,#16191d);--radius:8px;--r:8px;--shadow:none}
+html{scroll-padding-top:84px}
+body,body.dz-page{margin:0;background:#fff!important;color:#16191d;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body::before,body::after{display:none!important}
+button,input,select{font-family:inherit}
+h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif!important;font-stretch:112%;font-weight:750;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ff5a1f;outline-offset:3px}
+.dz{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;padding-inline:clamp(16px,3.4vw,52px);background:#16191d;color:#fff}
+.dz a{color:#fff;text-decoration:none}.dz .logo{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:800;font-stretch:118%;letter-spacing:-.01em}.dz .logo img{width:32px;height:32px;border-radius:6px;display:block}
+.dz nav{display:flex;gap:26px;font-size:15px;font-weight:600}.dz nav a{padding:10px 0}.dz nav a:hover{text-decoration:underline;text-decoration-color:#ff5a1f;text-decoration-thickness:3px;text-underline-offset:7px}
+.dz details{display:none;position:relative}.dz summary{list-style:none;cursor:pointer;padding:11px 16px;border:1px solid #6d757e;border-radius:6px;font-weight:650}.dz summary::-webkit-details-marker{display:none}
+.dz details div{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:240px;padding:8px;background:#fff;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.3)}.dz details div a{color:#16191d;padding:13px 14px;font-weight:600}
+@media(max-width:940px){.dz nav{display:none}.dz details{display:block}}
+/* older page layouts */
+.gt{background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor}
+.label,.eyebrow,.czu-eye,.pill{letter-spacing:0!important;text-transform:none!important;color:#b93a0b!important;font-size:15px!important;font-weight:650!important}
+.shell.doc,.shell.nf{padding-top:48px;padding-bottom:72px;font-size:17px}
+.card,.product-card,.trust-card,.gsx-card,.czu-card,.article-card{box-shadow:none!important;border-radius:8px!important}
+.btn,.btn-primary,.btn-secondary,.button{border-radius:6px!important;box-shadow:none!important}.btn-primary,.shell .btn{background:#b93a0b!important;color:#fff!important}
+.site-shell .article-card{background:#fff;border:0!important;padding-inline:0}
+.site-shell a:not([class]){color:#a3330a}
+section:has(>h2[id^="quick-answer"]){border:0!important;background:#eef0f2!important;border-radius:8px!important}
+.gv-tag{background:#eef0f2!important;color:#16191d!important;border-radius:5px!important;letter-spacing:0!important}
+.hero-image{box-shadow:none!important;border-radius:8px!important}
+main img{max-width:100%}
+.hero .hero-visual{border-radius:0}
+body>main:not([class]):not([id]){font-family:Archivo,Arial,sans-serif}
+.footer,.fs-footer{background:#16191d!important;color:#c9ced3!important;border-top:0!important;margin-top:0!important}
+.footer a,.fs-footer a{color:#fff}.footer h3,.footer .brand,.fs-footer .fs-title,.footer .fs-title{color:#fff!important;text-transform:none!important;letter-spacing:0!important;font-size:16px}
+.footer .mark{background:url(/icon-192.png) center/100% no-repeat!important;border:0!important;box-shadow:none!important}
+.footer .soc{background:#2a2f35!important;border:0!important;color:#fff!important;border-radius:6px!important}
+.fs-nl button{background:#b93a0b!important;color:#fff!important;border-radius:6px!important}.fs-nl input[type=email]{border-radius:6px!important}
+.footer .copy{color:#c9ced3}
+@media(max-width:700px){main table{display:block;max-width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.dz-footer{padding:44px 0 20px;font-size:15px;line-height:1.55}.dz-footer .shell{width:auto;max-width:none;margin:0;padding:0 clamp(16px,3.4vw,52px)}.dz-footer .fgrid{display:grid;gap:30px;padding-top:26px}@media(min-width:760px){.dz-footer .fgrid{grid-template-columns:1.6fr repeat(3,1fr)}}
+.dz-footer a{text-decoration:none}.dz-footer a:hover{text-decoration:underline}.dz-footer h3{margin:0 0 12px}.dz-footer p,.dz-footer .flinks{font-size:15px}.dz-footer p{margin:12px 0;max-width:46ch}.dz-footer .flinks{display:grid;gap:4px}.dz-footer .flinks a{padding:5px 0}
+.dz-footer .brand{display:flex;align-items:center;gap:10px;font:800 1.2rem Archivo,Arial,sans-serif!important;margin:0}.dz-footer .mark{width:32px;height:32px;border-radius:6px!important}
+.dz-footer .socials{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.dz-footer .soc{display:grid;place-items:center;width:44px;height:44px}
+.dz-footer .copy{margin-top:26px;padding-top:18px;border-top:1px solid #3a4047;font-size:14px;max-width:none}
+.gsx-house{max-width:none!important;margin:0!important;padding:0!important}.gsx-house a{border-radius:0!important;background:#2a2f35!important;padding:28px clamp(16px,3.4vw,52px)!important}.gsx-house i{border-radius:6px!important;color:#16191d!important}
+.doc p,.doc li,.nf p{color:#2b3138}.doc a{color:#a3330a}
+.cookie{background:#16191d!important;border-radius:8px!important;box-shadow:0 10px 30px rgba(0,0,0,.3)!important;color:#fff!important}.cookie *{color:#fff}.cookie p{font-size:14px;color:#dfe3e6}.cookie .btn{background:#b93a0b!important}
+.hero .eyebrow{color:#ffb99b!important}
+body>main:not([class]) a:not([class]){color:#a3330a}
+.cookie p a,.doc~.cookie a{color:#ffb99b!important}
+@media(min-width:861px){.hero:has(.hero-visual)::before{background:linear-gradient(90deg,#071426 38%,rgba(7,20,38,.72) 52%,rgba(7,20,38,0) 72%)!important}}

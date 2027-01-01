@@ -79,6 +79,8 @@ jobs:
               changed += 1
           print("pages updated:", changed)
           PY
+      - name: Give new pages the shared DriveZone look
+        run: python3 tools/apply_look.py && rm -rf tools/__pycache__
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
