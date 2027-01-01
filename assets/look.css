@@ -47,3 +47,4 @@ body>main:not([class]):not([id]){font-family:Archivo,Arial,sans-serif}
 body>main:not([class]) p a:not([class]){color:#a3330a}
 .cookie p a,.doc~.cookie a{color:#ffb99b!important}
 @media(min-width:861px){.hero:has(.hero-visual)::before{background:linear-gradient(90deg,#071426 38%,rgba(7,20,38,.72) 52%,rgba(7,20,38,0) 72%)!important}}
+.toc>strong,.toc>b,.toc summary,.toc h2{color:#16191d}
